@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Alexander Luo</title>
+<meta name="claude:search" content="A playable pixel-art portfolio shaped like a tiny campus in a management game. The campus grows year by year; the visitor walks a small character around it and into every building, where objects, people and arcade machines show internships, AI research, projects, school and hobbies. Includes six mini games, funny credits, cheerful original music and a plain résumé page.">
+<meta name="description" content="Alexander Luo: software and AI, McGill. A portfolio you can walk around.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<canvas id="view" role="img" aria-label="A small pixel campus. Every building is also in the timeline below."></canvas>
+<header id="bar" hidden><b>Alexander Luo</b><span>Software and AI, McGill</span><nav><button id="b-sound" aria-pressed="true">Sound on</button><a class="btn" href="resume.html">Résumé</a></nav></header>
+<section id="title"><h1>Alexander Luo</h1><p>Software and AI. McGill Computer Science, graduating December 2027.</p><div class="row"><button id="b-start" class="hot">Visit the campus</button><a class="btn" href="resume.html">Just the résumé</a></div></section>
+<section id="inside" hidden><b id="i-name"></b><span id="i-count"></span><button id="i-all">Read everything</button><button id="i-out">Go outside</button></section>
+<button id="act" class="hot" hidden></button>
+<div id="talk" role="dialog" aria-live="polite" hidden><b id="t-who"></b><p id="t-line"></p><small>Next</small></div>
+<div id="toast" role="status" hidden></div>
+<nav id="years" aria-label="Timeline" hidden></nav>
+<aside id="panel" hidden aria-label="Details"><button id="close" aria-label="Close">Close</button><div id="body" tabindex="-1"></div></aside>
+<section id="credits" hidden><div id="cast"></div><p id="line"></p><h2 id="land" hidden>Alexander Luo</h2><div id="after" class="row" hidden></div><button id="skip">Skip</button></section>
+<script src="js/data.js"></script><script src="js/audio.js"></script><script src="js/glyphs.js"></script><script src="js/art.js"></script><script src="js/rooms.js"></script><script src="js/games.js"></script><script src="js/campus.js"></script>
+</body></html>
