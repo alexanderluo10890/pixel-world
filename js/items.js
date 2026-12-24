@@ -20,7 +20,7 @@ const IT = {
   rack: [1, g => { RO(g, 1, 0, 13, 28, '#3a4460'); for (let i = 0; i < 6; i++) { R(g, 3, 2 + i * 4, 9, 3, '#56628a'); R(g, 4, 3 + i * 4, 1, 1, '#7cf08a'); R(g, 6, 3 + i * 4, 1, 1, i % 2 ? '#ffd23e' : '#7cf08a'); } }],
   chat: [3, g => { RO(g, 2, 0, 44, 22, '#23304d'); for (let i = 0; i < 6; i++) R(g, 6 + i * 6, 18 - [5, 8, 6, 11, 9, 14][i], 4, [5, 8, 6, 11, 9, 14][i], ['#4fc0a0', '#ffd23e'][i % 2]); RO(g, 21, 23, 6, 5, '#5a6480'); }], coffee: [1, g => { RO(g, 1, 16, 13, 12, '#b5794a'); RO(g, 3, 3, 9, 12, '#e8503f'); R(g, 5, 8, 5, 5, INK); RO(g, 6, 10, 3, 3, '#fff'); }],
   stamper: [3, g => { RO(g, 2, 18, 44, 9, '#8a96ac'); RO(g, 15, 0, 18, 9, '#c9453c'); RO(g, 21, 9, 6, 6, '#dfe3ee'); RO(g, 6, 13, 8, 4, '#fff'); RO(g, 34, 13, 8, 4, '#fff'); R(g, 36, 14, 3, 2, '#e8503f'); }],
-  agent: [2, g => { g.drawImage(icon('steps'), 2, 5); }], frog: [2, g => { g.drawImage(icon('card'), 2, 5); }], rover: [3, g => { g.drawImage(icon('rover'), 10, 5); }], radio: [2, g => { RO(g, 3, 10, 26, 16, '#c9604a'); EO(g, 11, 18, 5, 5, '#3a2420'); RO(g, 19, 13, 8, 4, '#fff3b0'); LN(g, 24, 9, 30, 0, INK); R(g, 20, 21, 2, 2, '#ffd23e'); R(g, 24, 21, 2, 2, '#ffd23e'); }],
+  agent: [2, g => { g.drawImage(icon('agent'), 2, 5); }], frog: [2, g => { g.drawImage(icon('fraudfrog'), 2, 5); }], rover: [3, g => { g.drawImage(icon('rover'), 10, 5); }], radio: [2, g => { RO(g, 3, 10, 26, 16, '#c9604a'); EO(g, 11, 18, 5, 5, '#3a2420'); RO(g, 19, 13, 8, 4, '#fff3b0'); LN(g, 24, 9, 30, 0, INK); R(g, 20, 21, 2, 2, '#ffd23e'); R(g, 24, 21, 2, 2, '#ffd23e'); }],
   crane: [3, g => { desk0(g, 48); RO(g, 32, -4, 3, 18, '#ffd23e'); RO(g, 8, -5, 30, 2, '#ffd23e'); R(g, 13, -2, 1, 5, INK); RO(g, 10, 3, 7, 5, '#e8503f'); }],
 };
 /* things on the back wall */

@@ -138,7 +138,7 @@ Object.assign(GAMES, {
   } },
 });
 for (const [k, f] of Object.entries({ cook: 'My grandma’s kitchen, Wuhan', tune: 'Piano and clarinet, self-taught', sort: 'Summers at Éco-quartier', green: 'Test automation at Haivision', rover: 'McGill Robotics, Mars Rover', fraud: 'FraudFrog, first of 60 teams' })) GAMES[k].from = f;
-const HOST = { chess: 'chess', violin: 'violin', drill: 'cadet', lang: 'words', rover: 'rover', fraud: 'card', green: 'tests', cook: 'eggs', sort: 'bins', tune: 'piano', mate: 'queen' };
+const HOST = { chess: 'chess', violin: 'violin', drill: 'cadet', lang: 'words', rover: 'rover', fraud: 'fraudfrog', green: 'tests', cook: 'eggs', sort: 'bins', tune: 'piano', mate: 'queen' };
 const poster = (id, n = 2) => HOST[id] === 'cadet' || HOST[id] === 'pong' ? (c => { c.className = 'face'; return c; })(canvas(27 * n, 24 * n, g => { g.imageSmoothingEnabled = false; g.drawImage(human(HOST[id] === 'pong' ? ROOMS.sap.hosts.find(h => h.name === 'Grace').look : ROOMS.cadets.hosts[0].look, 'd', 0), 0, 6, 20, 24, 4 * n, 0, 20 * n, 24 * n); })) : mug(HOST[id], n);
 const flip = (text, f) => el('button', { textContent: text(), onclick: e => { f(); store(); AU.play('tap'); e.target.textContent = text(); } });
 /* the cabinet: one big window for any game */
