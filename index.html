@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Alexander Luo</title>
-<meta name="claude:search" content="A playable pixel-art portfolio shaped like a tiny campus in a management game. The campus grows year by year; the visitor walks a small character around it and into every building, where objects, people and arcade machines show internships, AI research, projects, school and hobbies. Includes six mini games, funny credits, cheerful original music and a plain résumé page.">
-<meta name="description" content="Alexander Luo: software and AI, McGill. A portfolio you can walk around.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alexander Luo: my portfolio, as a game</title>
+<meta name="description" content="Software and AI developer, computer science at McGill. Walk through my story, or go straight to my work.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Alexander Luo: my portfolio, as a game"><meta property="og:description" content="Software and AI developer, computer science at McGill. Walk through my story, or go straight to my work."><meta property="og:image" content="preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/style.css"></head><body>
-<canvas id="view" role="img" aria-label="A small pixel campus. Every building is also in the timeline below."></canvas>
-<header id="bar" hidden><b>Alexander Luo</b><span>Software and AI, McGill</span><nav><button id="b-sound" aria-pressed="true">Sound on</button><a class="btn" href="resume.html">Résumé</a></nav></header>
-<section id="title"><h1>Alexander Luo</h1><p>Software and AI. McGill Computer Science, graduating December 2027.</p><div class="row"><button id="b-start" class="hot">Visit the campus</button><a class="btn" href="resume.html">Just the résumé</a></div></section>
-<section id="inside" hidden><b id="i-name"></b><span id="i-count"></span><button id="i-all">Read everything</button><button id="i-out">Go outside</button></section>
-<button id="act" class="hot" hidden></button>
-<div id="talk" role="dialog" aria-live="polite" hidden><b id="t-who"></b><p id="t-line"></p><small>Next</small></div>
+<canvas id="view" role="img" aria-label="A small world seen from above. Every place in it is also listed under Menu, Map."></canvas>
+<section id="power" hidden><div><p class="eye">My portfolio, as a game</p><h1>Alexander Luo</h1><p class="role">Software and AI developer <i>·</i> Computer science at McGill</p><p class="proof">I build APIs behind SAP’s AI assistant, and test language models in up to 26 languages at Mila.</p></div><div class="stack"><button id="p-start" class="hot"><b id="p-start-t">Play the game</b><span>Walk through my story, from Wuhan to Montréal</span></button><button id="p-work"><b>See my work</b><span>Internships and projects, quick to read</span></button><a id="p-cv" class="btn" href="resume.html"><b>View résumé</b><span>Everything on one page</span></a><button id="b-again" class="link" hidden>Start over</button></div></section>
+<button id="b-skip" hidden>Skip</button>
+<div id="where" role="status" hidden></div>
+<div id="hud" hidden><nav><button id="b-jobs">My work</button><a class="btn" href="resume.html">Résumé</a><button id="b-bike" hidden>Bike</button><button id="b-menu2" aria-expanded="false">Menu</button></nav><button id="mini" hidden aria-label="Small map. Opens the full map"><canvas id="mini-c" width="92" height="56"></canvas><span id="mini-n"></span></button><p id="goal" role="status" hidden></p><button id="act" class="hot" hidden></button></div>
 <div id="toast" role="status" hidden></div>
-<nav id="years" aria-label="Timeline" hidden></nav>
-<aside id="panel" hidden aria-label="Details"><button id="close" aria-label="Close">Close</button><div id="body" tabindex="-1"></div></aside>
-<section id="credits" hidden><div id="cast"></div><p id="line"></p><h2 id="land" hidden>Alexander Luo</h2><div id="after" class="row" hidden></div><button id="skip">Skip</button></section>
-<script src="js/data.js"></script><script src="js/audio.js"></script><script src="js/glyphs.js"></script><script src="js/art.js"></script><script src="js/rooms.js"></script><script src="js/games.js"></script><script src="js/campus.js"></script>
+<nav id="menu" aria-label="Menu" hidden><button id="m-work">My work</button><button id="m-map">Map</button><button id="m-proj">Projects</button><button id="m-card">About me</button><button id="m-games">Arcade</button><button id="m-badges">Badges</button><button id="m-recap">Recap</button><button id="m-music">Music</button><button id="m-sound">Sound: on</button><button id="m-out">Close</button></nav>
+<div id="talk" role="dialog" aria-live="polite" hidden><b id="t-who"></b><p id="t-line"></p><small>Next</small></div>
+<aside id="panel" hidden aria-label="Details"><button id="b-back" hidden>All my work</button><button id="close" aria-label="Close">Close</button><div id="body" tabindex="-1"></div></aside>
+<section id="end" hidden><div aria-live="polite"><p id="e-when" class="eye"></p><p id="e-line"></p><p id="e-more" hidden>I graduate in December 2027. Open to internships before then, and full-time work after.</p></div><div id="e-row" class="row" hidden><button id="e-hello" class="hot">Say hello</button><button id="e-work">My work</button><a class="btn" href="resume.html">Résumé</a><button id="e-walk">Keep walking</button></div><button id="e-skip">Skip</button></section>
+<script src="js/data.js"></script><script src="js/audio.js"></script><script src="js/songs.js"></script><script src="js/glyphs.js"></script><script src="js/draw.js"></script><script src="js/people.js"></script><script src="js/sprites.js"></script><script src="js/icons.js"></script><script src="js/rooms.js"></script><script src="js/items.js"></script><script src="js/furniture.js"></script><script src="js/map.js"></script><script src="js/winter.js"></script><script src="js/wuhan.js"></script><script src="js/games.js"></script><script src="js/chess.js"></script><script src="js/badges.js"></script><script src="js/game.js"></script><script src="js/arcade.js"></script><script src="js/work.js"></script><script src="js/intro.js"></script><script src="js/ending.js"></script><script src="js/mywork.js"></script>
 </body></html>

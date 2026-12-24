@@ -10,9 +10,7 @@ const chord = (root, ...n) => ({ root, n });
 const F7 = chord(41, 57, 60, 64, 69), D7 = chord(38, 57, 60, 65, 69), G7 = chord(43, 58, 62, 65, 69), C9 = chord(36, 58, 62, 64, 69), A7 = chord(45, 55, 60, 64, 67), Bb = chord(46, 57, 62, 65, 69), F6 = chord(41, 57, 62, 65, 69);
 const CH_A = [F7, D7, G7, C9, A7, D7, G7, C9], CH_B = [Bb, A7, G7, F7, Bb, A7, [G7, C9], F6];
 const SONGS = {
-  campus: { bpm: 126, mel: [TUNE_A, TUNE_A, TUNE_B, TUNE_A], ch: [CH_A, CH_A, CH_B, CH_A], lead: ['marimba', 'flute', 'epiano', 'both'], groove: 'bounce' },
   game:   { bpm: 156, mel: [TUNE_B, TUNE_A], ch: [CH_B, CH_A], lead: ['both', 'marimba'], groove: 'fast' },
-  credits:{ bpm: 78, mel: [TUNE_A, TUNE_B], ch: [CH_A, CH_B], lead: ['epiano', 'flute'], groove: 'slow' },
 };
 for (const s of Object.values(SONGS)) { s.m = s.mel.join(' ').split(' '); s.c = s.ch.flat(); }
 const MAJ = [0, 2, 4, 5, 7, 9, 11], deg = n => 65 + 12 * Math.floor(n / 7) + MAJ[((n % 7) + 7) % 7];
@@ -60,13 +58,13 @@ AU.eighth = (s, step, t, len) => {
     AU.hiss(T, .03, i % 2 ? .05 : .028, 8000, m); AU.hiss(t + len / 2, .02, .018, 9000, m); if (i % 64 > 59) AU.fm(hz(74 - (i % 4) * 4), T, .14, { ratio: 1.4, index: 1, fall: .06, vol: .1 }, m);
   }
 };
-AU.song = n => { if (AU.want === n) return; AU.want = n; if (!AU.ctx) return; AU.track = SONGS[n] || null; AU.step = 0; AU.next = AU.ctx.currentTime + .1; };
-AU.tick = () => { const s = AU.track; if (!s || !AU.ctx || AU.ctx.state !== 'running') return; const len = 30 / s.bpm, now = AU.ctx.currentTime; if (AU.next < now - .5) AU.next = now + .05; while (AU.next < now + .3) { AU.eighth(s, AU.step++, AU.next, len); AU.next += len; } };
+AU.song = n => { if (AU.want === n) return; AU.want = n; if (!AU.ctx) return; AU.track = SCORE[n] || SONGS[n] || null; AU.step = 0; AU.next = AU.ctx.currentTime + .1; };
+AU.tick = () => { const s = AU.track; if (!s || !AU.ctx || AU.ctx.state !== 'running') return; const fine = !!s.ev, len = (fine ? 15 : 30) / s.bpm, now = AU.ctx.currentTime; if (AU.next < now - .5) AU.next = now + .05; while (AU.next < now + .3) { if (s.once && AU.step >= s.len) { AU.track = null; if (AU.after) AU.after(); break; } AU[fine ? 'sixteenth' : 'eighth'](s, AU.step++, AU.next, len); AU.next += len; } };
 /* a short phrase when you pick up an instrument */
 AU.solo = who => { if (!AU.ctx) return; const t = AU.ctx.currentTime + .05; [[72, 0, 1], [76, 1, 1], [77, 2, 1], [81, 3, 2], [79, 5, 1], [77, 6, 3]].forEach(([n, a, l]) => PLAY[who](who === 'clarinet' ? n - 7 : n, t + a * .2, l * .19, .3, AU.fx)); };
 AU.play = n => {
   if (!AU.ctx) return; const t = AU.ctx.currentTime + .01, f = AU.fx, seq = (ns, d, v = .2) => ns.forEach((k, i) => PLAY.marimba(k, t + i * d, .2, v, f));
-  ({ step: () => AU.hiss(t, .03, .035, 1500, f, 'bandpass'), door: () => { AU.hiss(t, .06, .2, 500, f, 'bandpass'); seq([65, 72], .09, .14); }, tap: () => seq([84], 0, .14), open: () => seq([72, 79], .06), close: () => seq([79, 72], .05, .12), build: () => { AU.hiss(t, .1, .2, 900, f, 'bandpass'); seq([65, 72, 77], .07, .2); }, good: () => seq([77, 81, 84], .07), bad: () => { PLAY.bass(41, t, .2, .3, f); PLAY.bass(40, t + .1, .3, .3, f); }, win: () => seq([72, 77, 81, 84, 89, 93], .09, .24),
+  ({ rustle: () => AU.hiss(t, .09, .06, 3200, f, 'bandpass'), hit: () => { AU.hiss(t, .12, .3, 900, f, 'bandpass'); PLAY.bass(48, t, .1, .3, f); }, step: () => AU.hiss(t, .03, .035, 1500, f, 'bandpass'), door: () => { AU.hiss(t, .06, .2, 500, f, 'bandpass'); seq([65, 72], .09, .14); }, tap: () => seq([84], 0, .14), open: () => seq([72, 79], .06), close: () => seq([79, 72], .05, .12), build: () => { AU.hiss(t, .1, .2, 900, f, 'bandpass'); seq([65, 72, 77], .07, .2); }, good: () => seq([77, 81, 84], .07), bad: () => { PLAY.bass(41, t, .2, .3, f); PLAY.bass(40, t + .1, .3, .3, f); }, win: () => [[67, 0, 1], [72, 1, 1], [76, 2, 1], [79, 3, 2], [77, 5, 1], [79, 6, 1], [84, 7, 5]].forEach(([n, a, l]) => { PLAY.horn(n, t + a * .1, l * .1, .13, f); PLAY.pulse(n + 12, t + a * .1, l * .1, .035, f); }),
      voice: () => AU.fm(330 + Math.random() * 60, t, .05, { ratio: 2, index: .6, fall: .03, vol: .07 }, f),
      /* the name landing at the very end */
      land: () => { AU.fm(55, t, 2.6, { ratio: 1, index: 3, fall: .5, vol: .4 }, f); [53, 60, 65, 69, 72, 79].forEach(k => PLAY.epiano(k, t, 3, .13, f)); AU.hiss(t, .4, .16, 5000, f); } }[n] || (() => {}))();
