@@ -1,22 +1,16 @@
-# Alexander Luo: my portfolio, as a game
+<p><a href="https://alexanderluo10890.github.io/pixel-world/"><img align="top" width="100%" src="readme/city.gif" alt="Alexander Luo. My portfolio, as a game. Software and AI developer, computer science at McGill. A pixel city at night, with cars, a bus and falling snow."></a><a href="https://alexanderluo10890.github.io/pixel-world/"><img align="top" width="50%" src="readme/play.png" alt="Play it now"></a><a href="https://alexanderluo10890.github.io/pixel-world/preview.mp4"><img align="top" width="25%" src="readme/video.png" alt="Watch the video, 1 minute with sound"></a><a href="https://alexanderluo10890.github.io/pixel-world/resume.html"><img align="top" width="25%" src="readme/resume.png" alt="Read the résumé"></a><a href="https://alexanderluo10890.github.io/pixel-world/preview.mp4"><img align="top" width="100%" src="preview.gif" alt="A preview of the game: Wuhan, the offices, ping-pong and the sunset at the Old Port. Click for the full video."></a><a href="https://alexanderluo10890.github.io/pixel-world/"><img align="top" width="100%" src="readme/road.png" alt="One road, in the order it happened: 2009 Wuhan, 2012 Montréal, 2023 McGill, 2024 downtown, 2027 the Old Port."></a><a href="https://alexanderluo10890.github.io/pixel-world/resume.html"><img align="top" width="100%" src="readme/work.png" alt="Every internship is a building: Mila, SAP, Broccolini, Intact, Valsoft and Haivision."></a><a href="https://alexanderluo10890.github.io/pixel-world/"><img align="top" width="100%" src="readme/end.png" alt="Friends and family lined up by the water at the Old Port, with the ferris wheel. Thanks for walking with me."></a></p>
 
-Alexander Luo's portfolio, as a small handheld-style adventure. It is one road, in the order it happened: Wuhan, Montréal, McGill, downtown, the Old Port. A timeline slides in at each town. Each internship is a building with a badge to earn.
-
-[![A preview of the game: Wuhan, the offices, ping-pong and the sunset at the Old Port](preview.gif)](https://alexanderluo10890.github.io/pixel-world/preview.mp4)
-
-**[Play it](https://alexanderluo10890.github.io/pixel-world/)** · **[Watch the video with sound](https://alexanderluo10890.github.io/pixel-world/preview.mp4)** (1 minute)
-
-In a hurry? Use "See my work", on the first page and always at the top right. There is also a plain page at `resume.html`.
-
-## Controls
+<details>
+<summary><b>Controls</b></summary>
 
 Arrow keys or WASD to walk, Shift to run, Z to talk and look, Enter for the menu. On a phone, tap where you want to go.
 
-## Run it
+</details>
+
+<details>
+<summary><b>How it's made, and how to run it</b></summary>
 
 No build step. Run `python3 -m http.server` and visit http://localhost:8000.
-
-## How it's made
 
 Plain HTML, CSS and JavaScript. All art and music are original and made by code in the browser.
 
@@ -39,3 +33,5 @@ Plain HTML, CSS and JavaScript. All art and music are original and made by code 
 - `js/songs.js`, `js/audio.js`: the songs, written note by note, and the instruments that play them
 
 Inspired by classic handheld adventures, and by the idea of a life you can walk through at raeganvr.com. Not affiliated with either. Balance, game feel and playtest checks follow the guides in gamedev-skills/awesome-gamedev-agent-skills. The Wuhan song is the Minuet in G by Christian Petzold (1725), which is in the public domain. Fonts are under the SIL Open Font License (see `fonts/`).
+
+</details>
