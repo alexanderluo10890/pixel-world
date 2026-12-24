@@ -2,6 +2,8 @@
 
 Alexander Luo's portfolio, as a small handheld-style adventure. It is one road, in the order it happened: Wuhan, Montréal, McGill, downtown, the Old Port. A timeline slides in at each town. Each internship is a building with a badge to earn.
 
+**Play it: https://alexanderluo10890.github.io/pixel-world/**
+
 In a hurry? Use "See my work", on the first page and always at the top right. There is also a plain page at `resume.html`.
 
 ## Controls
