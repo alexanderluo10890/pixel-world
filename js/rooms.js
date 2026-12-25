@@ -67,7 +67,7 @@ const ROOMS = {
         items: [['lift', 12, 2, 'Elevator', { lift: 1 }], ['palm', 16, 2], ['palm', 0, 3], ['brolly', 8, 2, 'Umbrella stand', 'game'], ['cube', 1, 5], ['cube', 4, 5], ['cube', 1, 8], ['mine', 12, 6, 'My third desk', { say: ['Third term: development, on Claims. Python services that calculate claims.', 'By now, people were asking me the questions.'] }], ['couch', 12, 9], ['cabinet', 9, 2], ['water', 16, 6]],
         hosts: [
       { name: 'Sarah', at: [2, 4], desk: 1, look: guy({ skin: '#f8d4b4', hair: '#3c251e', style: 'parted', top: '#f2e8d4', jacket: 1, legs: '#3a3a4c' }), say: ['A claim is just a story with a number at the end.', 'I read a lot of stories.'] },
-      { name: 'Josiane', at: [9, 5], look: guy({ skin: '#f4d3b5', hair: '#3a2a26', style: 'long', top: '#e2503f', legs: '#5a2320', skirt: 1 }), say: ['You’re doing really well, you know that?', 'Keep going. I’m not worried about you at all.'] } ] },
+      { name: 'My manager', at: [9, 5], look: guy({ skin: '#f4d3b5', hair: '#3a2a26', style: 'long', top: '#e2503f', legs: '#5a2320', skirt: 1 }), say: ['You’re doing really well, you know that?', 'Keep going. I’m not worried about you at all.'] } ] },
     ] },
   lab: { size: [15, 10], wall: ['#a8dccf', 'half', '#3a7a68'], floor: ['concrete', '#c8c4b8'], rugs: [[8, 7, 6, 3, '#e08850', '#f8c090']],
     hang: [['peg', 1], ['board', 5, 'Whiteboard', { say: ['“Final plan.” “Final plan 2.” “Actual plan.”', 'We went with a napkin.'] }], ['sign', 12, 'All projects', 'all']],
